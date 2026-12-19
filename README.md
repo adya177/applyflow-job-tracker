@@ -85,9 +85,27 @@ All request and response bodies use JSON. Protected endpoints require Authorizat
 
 Application statuses are Wishlist, Applied, Interviewing, Offer, Rejected, and Withdrawn.
 
-## Screenshot
+## Screenshots
+
+### Dashboard
 
 ![ApplyFlow dashboard](docs/screenshots/applyflow-dashboard.png)
+
+### Empty dashboard
+
+![ApplyFlow dashboard empty state](docs/screenshots/dashboard-empty-state.jpg)
+
+### Dashboard summary
+
+![ApplyFlow dashboard summary with an application](docs/screenshots/dashboard-summary.jpg)
+
+### Applications list
+
+![ApplyFlow applications list](docs/screenshots/applications-list.jpg)
+
+### Add application form
+
+![ApplyFlow add application form](docs/screenshots/add-application-form.jpg)
 
 ## Verification and known limitations
 
