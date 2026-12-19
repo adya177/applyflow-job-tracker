@@ -5,6 +5,10 @@ import mongoose from "mongoose";
 import applications from "./routes/applications.js";
 import auth from "./routes/auth.js";
 
+if (!process.env.JWT_SECRET) {
+  throw new Error("JWT_SECRET must be set before starting the API.");
+}
+
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || "http://localhost:5173" }));
 app.use(express.json({ limit: "1mb" }));

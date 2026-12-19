@@ -9,7 +9,7 @@ const router = Router();
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const linkedinPattern = /^https:\/\/(www\.)?linkedin\.com\//i;
 const safeUser = (user) => ({ id: user.id, name: user.name, username: user.username, email: user.email, college: user.college, skills: user.skills, cgpa: user.cgpa, linkedinUrl: user.linkedinUrl, createdAt: user.createdAt });
-const makeToken = (user) => jwt.sign({ sub: user.id }, process.env.JWT_SECRET || "local-development-secret-change-this", { expiresIn: "7d" });
+const makeToken = (user) => jwt.sign({ sub: user.id }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
 router.post("/signup", async (req, res, next) => {
   try {
