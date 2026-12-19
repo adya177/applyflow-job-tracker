@@ -31,7 +31,3 @@ This log is provided to make the assessment requirement easy to complete accurat
 - **What I independently verified:** `[Use two test accounts and confirm each profile only lists its own applications; try an unauthenticated request and confirm it is rejected.]`
 - **Outcome/change:** `[Record the actual debugging result and any code change made.]`
 - **Date:** `[YYYY-MM-DD]`
-
-## Submission note
-
-Replace every bracketed field only after completing the corresponding Code0 activity. Keep 3–5 activities that genuinely occurred and describe your own verification; remove unused suggestions before submitting the repository.
