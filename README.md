@@ -37,7 +37,7 @@ Authentication: `POST /api/auth/signup`, `POST /api/auth/login`, `GET /api/auth/
 Applications: `GET /api/applications`, `GET /api/applications/:id`, `POST /api/applications`, `PATCH /api/applications/:id`, `DELETE /api/applications/:id`, and `GET /api/applications/dashboard`. Application records are scoped to the authenticated user.
 
 ## Code0 development log
-Record 3–5 real Code0 activities here during development. For each, describe the prompt/task, what you independently verified, and the resulting change. Do not claim Code0 use that did not occur.
+The [Code0 development activity log](CODE0_DEVELOPMENT_LOG.md) contains four suggested activities and verification fields. They are marked pending because Code0 was not used during the implementation recorded here. Complete and update the log only after carrying out the activities in the Code0 VS Code extension; do not submit suggested work as completed work.
 
 ## Limitations
 Sessions are kept in browser session storage and expire after seven days. Reminder dates are shown in the app; notifications are not sent. Password recovery and profile editing are not included yet.
