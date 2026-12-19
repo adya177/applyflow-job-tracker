@@ -71,6 +71,7 @@ All request and response bodies use JSON. Protected endpoints require Authorizat
 
 | Method | Endpoint | Authentication | Description |
 | --- | --- | --- | --- |
+| GET | / | No | Returns the ApplyFlow API running status message. |
 | GET | /api/health | No | Reports API status and MongoDB connection state. |
 | POST | /api/auth/signup | No | Validates registration details, creates an account, and returns a token and safe user profile. |
 | POST | /api/auth/login | No | Checks username and password, then returns a token and profile. |
