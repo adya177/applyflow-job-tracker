@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpRight, BriefcaseBusiness, CalendarDays, GraduationCap
 import { api } from "./api.js";
 
 const STATUSES = ["Wishlist", "Applied", "Interviewing", "Offer", "Rejected", "Withdrawn"];
-const dateLabel = (value) => value ? new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "—";
+const dateLabel = (value) => value ? new Date(value).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }) : "—";
 const initials = (name = "?") => name.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase();
 
 export default function ProfilePage({ user, onBack }) {

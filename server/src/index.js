@@ -17,13 +17,19 @@ app.get("/api/health", (_req, res) => res.json({ status: "ok", database: mongoos
 app.use("/api/auth", auth);
 app.use("/api/applications", applications);
 app.use((req, res) => res.status(404).json({ error: { message: `Route not found: ${req.method} ${req.path}` } }));
-app.use((error, _req, res, _next) => {
-  console.error(error);
-  if (error.name === "ValidationError") return res.status(400).json({ error: { message: error.message } });
+app.use((error, req, res, _next) => {
+  if (error.type === "entity.parse.failed") {
+    return res.status(400).json({ error: { message: "Request body contains invalid JSON." } });
+  }
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({ error: { message: "Request body is too large." } });
+  }
+  console.error("API request failed:", { name: error.name, code: error.code, method: req.method, path: req.path });
+  if (error.name === "ValidationError" || error.name === "CastError") return res.status(400).json({ error: { message: "Request data is invalid." } });
   res.status(500).json({ error: { message: "Something went wrong. Please try again." } });
 });
 
 const port = process.env.PORT || 5000;
 mongoose.connect(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/applyflow")
-  .then(() => app.listen(port, () => console.log(`ApplyFlow API listening on http://localhost:${port}`)))
-  .catch((error) => { console.error("MongoDB connection failed:", error.message); process.exit(1); });
+  .then(() => app.listen(port, "0.0.0.0", () => console.log(`ApplyFlow API listening on port ${port}`)))
+  .catch((error) => { console.error("MongoDB connection failed:", error.name, error.code || ""); process.exit(1); });

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, BriefcaseBusiness, Check, Eye, EyeOff, GraduationCap, LockKeyhole, Sparkles } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Eye, EyeOff, GraduationCap, LockKeyhole, Sparkles } from "lucide-react";
 import { api } from "./api.js";
 
 const emptySignup = { name: "", username: "", email: "", password: "", college: "", skills: "", cgpa: "", linkedinUrl: "" };
@@ -10,12 +10,11 @@ export default function AuthPage({ onAuth }) {
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [notice, setNotice] = useState("");
   const signup = mode === "signup";
-  function switchMode(next) { setMode(next); setErrors({}); setNotice(""); }
+  function switchMode(next) { setMode(next); setErrors({}); }
   function update(key, value) { setForm((current) => ({ ...current, [key]: value })); setErrors((current) => ({ ...current, [key]: "", form: "" })); }
   async function submit(event) {
-    event.preventDefault(); setErrors({}); setNotice(""); setBusy(true);
+    event.preventDefault(); setErrors({}); setBusy(true);
     try {
       if (signup) {
         const skills = form.skills.split(",").map((skill) => skill.trim()).filter(Boolean);
@@ -38,7 +37,7 @@ export default function AuthPage({ onAuth }) {
           <div className="auth-two-col"><label className="auth-field"><span>CGPA <i>out of 10</i></span><input type="number" min="0" max="10" step="0.01" value={form.cgpa} onChange={(e) => update("cgpa", e.target.value)} placeholder="8.5"/>{errors.cgpa && <small>{errors.cgpa}</small>}</label><label className="auth-field"><span>LinkedIn URL</span><input value={form.linkedinUrl} onChange={(e) => update("linkedinUrl", e.target.value)} placeholder="https://linkedin.com/in/..."/>{errors.linkedinUrl && <small>{errors.linkedinUrl}</small>}</label></div>
           <label className="auth-field"><span>Skills <i>comma separated</i></span><input value={form.skills} onChange={(e) => update("skills", e.target.value)} placeholder="React, Python, UI Design"/>{errors.skills && <small>{errors.skills}</small>}</label>
         </>}
-        {errors.form && <div className="auth-error">{errors.form}</div>}{notice && <div className="auth-success"><Check size={14}/>{notice}</div>}
+        {errors.form && <div className="auth-error">{errors.form}</div>}
         <button className="auth-submit" disabled={busy}>{busy ? "Please wait…" : signup ? "Create my account" : "Log in to ApplyFlow"}<ArrowRight size={16}/></button>
       </form><p className="auth-switch">{signup ? "Already have an account?" : "New to ApplyFlow?"} <button onClick={() => switchMode(signup ? "login" : "signup")}>{signup ? "Log in" : "Create an account"}</button></p><div className="auth-security"><LockKeyhole size={12}/> Your profile and applications stay private to your account.</div></div><div className="auth-copyright">APPLYFLOW <span>·</span> YOUR CAREER COMPANION</div></section></main>;
 }

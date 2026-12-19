@@ -1,4 +1,5 @@
 const API = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+export const AUTH_EXPIRED_EVENT = "applyflow:session-expired";
 
 async function request(path, options = {}) {
   const token = sessionStorage.getItem("applyflow-token");
@@ -6,6 +7,10 @@ async function request(path, options = {}) {
     ...options,
     headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...options.headers }
   });
+  if (response.status === 401 && token && path !== "/auth/login" && path !== "/auth/signup" && sessionStorage.getItem("applyflow-token") === token) {
+    sessionStorage.removeItem("applyflow-token");
+    window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
+  }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(payload.error?.message || "Request failed. Please try again.");
